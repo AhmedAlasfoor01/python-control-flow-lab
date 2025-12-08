@@ -63,14 +63,20 @@ check_letter()
 # - Use `int()` to convert the input to an integer. Ensure to handle any conversion errors gracefully.
 # - Use a conditional statement to check if the age meets the minimum voting age requirement.
 
-def check_voting_eligibility():# Write a Python function named `check_voting_eligibility` that determines if a user is old enough to vote.
-    age=int(input("Please enter your name "))#use the input dunction to check if the age is eligibible for voting 
-    if age>=18:#if the age is equals or older than 18 he is eligible 
-        print("Is is old enough to vote")#if he's eligible it is gonna print thius message 
-        #we should add tab whenever we are gonna use the else the else should be behind the print 
-    else:
-        print("He is not eligible to vote ")#if he's not eligible it is gonna print this message 
-    # Your control flow logic goes here
+def check_voting_eligibility():
+    # Prompt user for their age, not their name. Validate the conversion and input.
+    try:
+        age = int(input("Please enter your age: "))
+        if age < 0:
+            print("Invalid age entered.")
+            return
+        voting_age = 18
+        if age >= voting_age:
+            print("You are old enough to vote.")
+        else:
+            print("You are not eligible to vote.")
+    except ValueError:
+        print("Invalid input. Please enter a valid number for age.")
 
 # Call the function
 check_voting_eligibility()
@@ -161,13 +167,33 @@ weather_advice()
 # - Ensure to validate input formats and handle unexpected inputs gracefully.
 
 def determine_season():
-    month=input(f"Enter the day of the month{month}")
-    day=input(f"Enter the day {day}")
-    if (month == 12 and day >= 21) or (month <= 2) or (month == 3 and day <= 19):
+    month = input("Enter the month of the year (Jan - Dec): ").strip().title()
+    day_input = input("Enter the day of the month: ").strip()
+
+    # Validate and convert day to integer
+    try:
+        day = int(day_input)
+    except ValueError:
+        print("Invalid day entered. Please enter a number for the day.")
+        return
+
+    # Convert month to number for comparison, if valid
+    month_abbr_to_num = {
+        'Jan': 1, 'Feb': 2, 'Mar': 3, 'Apr': 4, 'May': 5, 'Jun': 6,
+        'Jul': 7, 'Aug': 8, 'Sep': 9, 'Oct': 10, 'Nov': 11, 'Dec': 12
+    }
+
+    if month not in month_abbr_to_num:
+        print("Invalid month entered. Please use three-letter abbreviations like Jan, Feb, etc.")
+        return
+
+    month_num = month_abbr_to_num[month]
+
+    if (month_num == 12 and day >= 21) or (month_num in [1, 2]) or (month_num == 3 and day <= 19):
         season = "Winter"
-    elif (month == 3 and day >= 20) or (month <= 5) or (month == 6 and day <= 20):
+    elif (month_num == 3 and day >= 20) or (month_num in [4, 5]) or (month_num == 6 and day <= 20):
         season = "Spring"
-    elif (month == 6 and day >= 21) or (month <= 8) or (month == 9 and day <= 21):
+    elif (month_num == 6 and day >= 21) or (month_num in [7, 8]) or (month_num == 9 and day <= 21):
         season = "Summer"
     else:
         season = "Fall"
